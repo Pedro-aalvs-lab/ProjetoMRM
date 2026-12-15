@@ -1,0 +1,101 @@
+body{
+    background-color: #151515;
+    color: aliceblue;
+    margin: 0px;
+}
+
+header{
+    background-image: linear-gradient(to right, green, lightgreen, green);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-bottom: 2vh solid #555;
+    color: black;
+    font-size: 2vh;
+}
+
+main{
+    display: flex;
+    flex-direction: column;
+    background-color: antiquewhite;
+    color: #000;
+    align-items: center;
+}
+
+.dadosdeocupacao, .entradadedados{
+    width: 100%;
+    display: flex;
+    background-color: antiquewhite;
+    color: black;
+    gap: 25px;
+    flex-wrap: wrap;
+    padding: 10px;
+    justify-content: space-evenly;
+}
+
+.entradadedados {
+    flex-direction: column;
+    align-items: center;
+    border-bottom: 2vh dotted black;
+    margin-bottom: 4vh;
+    padding-bottom: 4vh;
+    font-size: 2vh;
+    gap: 2vh;
+}
+
+.dadosdeocupacao{
+    border-bottom: 15px dotted black;
+    margin-bottom: 30px;
+    padding-bottom: 30px;
+}
+
+h2{
+    margin: 0px;
+}
+
+.informacoes{
+    display: flex;
+    flex-direction: column;
+    width: 40vh;
+    aspect-ratio: 2/1;
+    font-size: 2vh;
+    align-items: center;
+    border: 0.5vh solid black;
+    border-top: 0.7vh solid blue;
+    border-bottom: 0.7vh solid blue;
+    padding: 10px;
+    box-shadow: 1vh 1vh 1vh black;
+}
+
+.informacoes h4{
+    margin-top: 0px;
+}
+
+.informacoes h3{
+    margin-top: 10px;
+}
+
+.botaohorario{
+    background-image: linear-gradient(to right, green, lightgreen, green);
+    color: black;
+    padding: 0.5vh;
+    border: 0.5vh solid black;
+    border-radius: 2vh;
+    box-shadow: 1vh 0.5vh 1vh black;
+}
+
+.botaohorario:hover{
+    background-image: linear-gradient(to right, green, lightgreen, lightgreen, lightgreen, green);
+}
+
+.botaohorario:active{
+    background-image: linear-gradient(lightgreen);
+}
+
+.itens{
+    display: flex;
+    flex-direction: column;
+    font-size: 2vh;
+    width: 100%;
+    align-items: center;
+}
