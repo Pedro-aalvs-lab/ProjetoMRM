@@ -107,4 +107,4 @@ async def registrarAgenda(session: SessionDep, usuario_id: int, data_emprestimo:
     session.add(reserva)
     session.commit()
 
-    return RedirectResponse(url="/MRM/{usuario_id}", status_code=303)
+    return RedirectResponse(url=f"/MRM/{usuario_id}", status_code=303)

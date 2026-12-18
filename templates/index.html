@@ -16,6 +16,7 @@
             <p>Gerencie horários, aulas e ensaios aqui</p>
         </div>
         <div aria-label="cabeçalho">
+            <a href="/">Sair</a>
             <p><strong>{{ usuario.nome }}</strong></p>
         </div>
     </header>
@@ -40,8 +41,8 @@
                 {% if reserva.responsavel.id == usuario.id %}
                 <a href="/removerAgenda/{{ reserva.id }}/{{ usuario.id }}" class="remover">Cancelar</a>
                 {% endif %}
-                {% endfor %}
             </div>
+            {% endfor %}
             {% else %}
             <h2>Nenhuma Reserva realizada</h2>
             {% endif %}
