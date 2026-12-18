@@ -116,10 +116,9 @@ h2{
 }
 
 .dadosdeocupacao{
-    height: 100vh;
     border-bottom: 2vh dotted black;
     margin-bottom: 2vh;
-    padding-bottom: 2vh;
+    padding-bottom: 5vh;
     gap: 3vh;
     overflow: scroll;
 }
@@ -128,8 +127,8 @@ h2{
 .informacoes{
     display: flex;
     flex-direction: column;
-    width: 40vh;
-    height: 40vh;
+    width: 25vw;
+    height: 45vh;
     min-width: 200px;
     min-height: 200px;
     font-size: clamp(7px, 2vh, 1500px);
@@ -166,6 +165,27 @@ h2{
     background-image: linear-gradient(lightgreen);
 }
 
+.remover{
+    width: 40%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: linear-gradient(to right, red, #ffaaaa, red);
+    color: black;
+    padding: 0.5vh;
+    border: 0.8vh double black;
+    border-radius: 2.5vh;
+    box-shadow: 1vh 0.5vh 1vh black;
+}
+
+.remover:hover {
+    background-image: linear-gradient(to right, red, #ffaaaa, #ffaaaa, #ffaaaa, red);
+}
+
+.remover:active {
+    background-image: linear-gradient(#ffaaaa);
+}
+
 .itens{
     display: flex;
     flex-direction: column;
@@ -187,8 +207,17 @@ h2{
         gap: 10vh;
     }
 
+    .informacoes{
+        width: 400px;
+    }
+
     .dadosdeocupacao .entradadedados .itens {
         width: 100vw;
+    }
+
+    .dadosdeocupacao{
+        flex-direction: column;
+        height: 60vh;
     }
     
     footer{

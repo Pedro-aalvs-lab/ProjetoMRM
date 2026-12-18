@@ -16,126 +16,54 @@
             <p>Gerencie horários, aulas e ensaios aqui</p>
         </div>
         <div aria-label="cabeçalho">
-            <p><strong>Nome do Usuário</strong></p>
+            <p><strong>{{ usuario.nome }}</strong></p>
         </div>
     </header>
     <main>
         <section class="entradadedados">
             <h2>Pretende Agendar Alguma Coisa?</h2>
             <h2>Agende Agora!</h2>
-            <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" class="botaohorario">Agendar Horário</a>
+            <a href="/cadastroRegistro/{{ usuario.id }}" class="botaohorario">Agendar Horário</a>
             <h2>Ocupações ⬇️</h2>
         </section>
         <section class="dadosdeocupacao">
+            {% if reservas %}
+            {% for reserva in reservas %}
             <div class="informacoes">
-                <h3>Aula de Música</h3>
+                <h3>{{ reserva.titulo }}</h3>
                 <h3>Horário e Data:</h3>
-                <h4>Segunda-Feira às 08:30-09:30</h4>
+                <h4>Dia: {{ reserva.data_emprestimo }} das {{ reserva.horario_inicio }}h até {{ reserva.horario_fim }}h</h4>
                 <h3>Participantes:</h3>
-                <h4>Turma do 1° Informática</h4>
+                <h4>{{ reserva.participantes }}</h4>
                 <h3>Ministrante/Responsável pela sala:</h3>
-                <h4>Professor Emanuel</h4>
+                <h4>{{ reserva.responsavel.nome }}</h4>
+                {% if reserva.responsavel.id == usuario.id %}
+                <a href="/removerAgenda/{{ reserva.id }}/{{ usuario.id }}" class="remover">Cancelar</a>
+                {% endif %}
+                {% endfor %}
             </div>
-            <div class="informacoes">
-                <h3>Oficina de Música</h3>
-                <h3>Horário e Data:</h3>
-                <h4>Terça-Feira às 07:30-08:30</h4>
-                <h3>Participantes:</h3>
-                <h4>Turma do 2° Agroindústia</h4>
-                <h3>Ministrante/Responsável pela sala:</h3>
-                <h4>Professor Emanuel</h4>
-            </div>
-            <div class="informacoes">
-                <h3>Ensaio IFESTIVAL</h3>
-                <h3>Horário e Data:</h3>
-                <h4>Terça-Feira às 12:00-15:00</h4>
-                <h3>Participantes:</h3>
-                <h4>Pedro Ataíde, Victor Hugo, Amanda, Dani, Eduardo Pereira</h4>
-                <h3>Ministrante/Responsável pela sala:</h3>
-                <h4>Pedro Ataíde</h4>
-            </div>
-            <div class="informacoes">
-                <h3>FANIFE</h3>
-                <h3>Horário e Data:</h3>
-                <h4>Quarta-Feira às 12:30-15:30</h4>
-                <h3>Participantes:</h3>
-                <h4>Pedro Ataide, Victor Hugo, Paulo André, Jailton, Heitor, Menina do 1° A</h4>
-                <h3>Ministrante/Responsável pela sala:</h3>
-                <h4>Professor Victor</h4>
-            </div>
-            <div class="informacoes">
-                <h3>Alguma Coisa na Sala de Música</h3>
-                <h3>Horário e Data:</h3>
-                <h4>Dia da Semana às xx:xx-xx:xx</h4>
-                <h3>Participantes:</h3>
-                <h4>Nome dos Alunos ou Turma</h4>
-                <h3>Ministrante/Responsável pela sala:</h3>
-                <h4>Quem pegar a chave com a tia</h4>
-            </div>
-            <div class="informacoes">
-                <h3>Alguma Coisa na Sala de Música</h3>
-                <h3>Horário e Data:</h3>
-                <h4>Dia da Semana às xx:xx-xx:xx</h4>
-                <h3>Participantes:</h3>
-                <h4>Nome dos Alunos ou Turma</h4>
-                <h3>Ministrante/Responsável pela sala:</h3>
-                <h4>Quem pegar a chave com a tia</h4>
-            </div>
-            <div class="informacoes">
-                <h3>Alguma Coisa na Sala de Música</h3>
-                <h3>Horário e Data:</h3>
-                <h4>Dia da Semana às xx:xx-xx:xx</h4>
-                <h3>Participantes:</h3>
-                <h4>Nome dos Alunos ou Turma</h4>
-                <h3>Ministrante/Responsável pela sala:</h3>
-                <h4>Quem pegar a chave com a tia</h4>
-            </div>
-            <div class="informacoes">
-                <h3>Alguma Coisa na Sala de Música</h3>
-                <h3>Horário e Data:</h3>
-                <h4>Dia da Semana às xx:xx-xx:xx</h4>
-                <h3>Participantes:</h3>
-                <h4>Nome dos Alunos ou Turma</h4>
-                <h3>Ministrante/Responsável pela sala:</h3>
-                <h4>Quem pegar a chave com a tia</h4>
-            </div>
+            {% else %}
+            <h2>Nenhuma Reserva realizada</h2>
+            {% endif %}
         </section>
         <section class="itens">
             <h2>Instrumentos Disponíveis:</h2>
-            <select>
-                <optgroup label="Cordas Dedilhadas">
-                    <option value="violao">Violão</option>
-                    <option value="guitarra">Guitarra</option>
-                    <option value="contrabaixoEletrico">Contrabaixo Elétrico</option>
+            {% if instrumentos %}
+            <select name="instrumentos">
+                {% for tipo, instrumentos_tipo in instrumentos|groupby("tipo") %}
+                <optgroup label="{{ tipo }}">
+                    {% for instrumento in instrumentos_tipo %}
+                        <option value="{{ instrumento.id }}">
+                            {{ instrumento.nome }}
+                        </option>
+                    {% endfor %}
                 </optgroup>
-                <optgroup label="Cordas Friccionadas">
-                    <option value="violino">Violino</option>
-                    <option value="violoncelo">Violoncelo</option>
-                </optgroup>
-                <optgroup label="Sopro Metal">
-                    <option value="bombardino">Bombardino</option>
-                    <option value="trompete">Trompete</option>
-                    <option value="trombone">Trombone</option>
-                    <option value="tuba">Tuba</option>
-                </optgroup>
-                <optgroup label="Sopro Madeira">
-                    <option value="saxophone">Saxophone</option>
-                    <option value="flautaDoce">Flauta Doce</option>
-                </optgroup>
-                <optgroup label="Percurssão">
-                    <option value="bateria">Bateria</option>
-                    <option value="bumbo">Bumbo</option>
-                    <option value="caixa">Caixa</option>
-                    <option value="pratos">Pratos</option>
-                    <option value="surdo">Surdo</option>
-                    <option value="timbau">Timbau</option>
-                </optgroup>
-                <optgroup label="mistos">
-                    <option value="teclado">Teclado</option>
-                </optgroup>
+                {% endfor %}
             </select>
+            {% else %}
+            <h2>Nenhum Instrumento disponível</h2>
+            {% endif %}
         </section>
-        <script src="/static/cod.js"></script>
     </main>
     <footer>
         <div>

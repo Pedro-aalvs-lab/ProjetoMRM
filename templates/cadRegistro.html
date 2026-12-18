@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro</title>
+    <link rel="stylesheet" href="/static/styleregistros.css">
+</head>
+<body>
+    <section>
+        <h2>Agendar Uso da Sala de Música</h2>
+        <form action="/registrarAgenda/{{ usuario.id }}" method="post">
+            <button onclick="window.open('/')">Voltar</button>
+            <div class="campo">
+                <label for="data_emprestimo">Data de realização</label>
+                <input type="date" name="data_emprestimo" id="data_emprestimo" required>
+            </div>
+            <div class="campo">
+                <label for="horario_inicio">Início do Uso: </label>
+                <input type="time" name="horario_inicio" id="horario_inicio" required>
+            </div>
+            <div class="campo">
+                <label for="horario_fim">Fim do Uso: </label>
+                <input type="time" name="horario_fim" id="horario_fim" required>
+            </div>
+            <div class="campo">
+                <label for="titulo">Título: </label>
+                <select name="titulo">
+                    <option value="Ensaio">Ensaio</option>
+                    <option value="Aula">Aula</option>
+                </select>
+            </div>
+            <div class="campo">
+                <label for="descricao">Descrição: </label>
+                <input type="text" name="descricao" id="descricao" placeholder="Ensaio pra Evento X" required>
+            </div>
+            <div class="campo">
+                <label for="participantes">Participantes: </label>
+                <input type="participantes" name="participantes" id="participantes" placeholder="joão linguiça, maria santa, kelvin alves..." required>
+            </div>
+            <button type="submit">Agendar</button>
+        </form>
+    </section>
+</body>
+</html>

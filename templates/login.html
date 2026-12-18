@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="/static/styleregistros.css">
+</head>
+<body>
+    <section>
+        <h2>Fazer Login</h2>
+        <form action="/fazerLogin" method="post">
+            <button onclick="window.open('/')">Voltar</button>
+            <div class="campo">
+                <label for="user">Nome do Usuário: </label>
+                <input type="text" name="user" id="user" required>
+            </div>
+            <div class="campo">
+                <label for="senha">Senha: <button id="tiposenha" type="button" onclick="mudar()" >Ver Senha</button></label>
+                <input type="password" name="senha" id="senha" required>
+            </div>
+            <button type="submit">Login</button>
+        </form>
+    </section>
+    <script src="/static/cod.js"></script>
+</body>
+</html>

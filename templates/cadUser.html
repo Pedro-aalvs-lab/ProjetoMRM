@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Usuário</title>
+    <link rel="stylesheet" href="/static/styleregistros.css">
+</head>
+<body>
+    <section>
+        <h2>Cadastrar-se</h2>
+        <form action="/registrarUsuario" method="post">
+            <button onclick="window.open('/')">Voltar</button>
+            <div class="campo">
+                <label for="user">Nome de Usuário: </label>
+                <input type="text" name="user" id="user" required>
+            </div>
+            <div class="campo">
+                <label for="nome">Nome Completo: </label>
+                <input type="text" name="nome" id="nome" placeholder="João Linguiça dos Speakers" required>
+            </div>
+            <div class="campo">
+                <label for="senha">Senha: </label>
+                <input type="password" name="senha" id="senha" required>
+                <button id="tiposenha" type="button" onclick="mudar()" >Ver Senha</button>
+            </div>
+            <button type="submit">Cadastrar</button>
+        </form>
+    </section>
+    <script src="/static/cod.js"></script>
+</body>
+</html>
